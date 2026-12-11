@@ -1,0 +1,44 @@
+{
+  "sr": 22050,
+  "n_fft": 2048,
+  "hop": 204,
+  "n_bins": 512,
+  "f_max_hz": 5501.7334,
+  "duration_s": 9.0,
+  "image_size": [
+    3456,
+    1152
+  ],
+  "segments": [
+    {
+      "target_hz": 137.0,
+      "t_range_s": [
+        0.3,
+        2.7
+      ],
+      "peak_y": 1119,
+      "centroid_y": 1121.22,
+      "encoded_hz_from_pixels": 142.36
+    },
+    {
+      "target_hz": 423.0,
+      "t_range_s": [
+        3.3,
+        5.7
+      ],
+      "peak_y": 1061,
+      "centroid_y": 1061.74,
+      "encoded_hz_from_pixels": 426.65
+    },
+    {
+      "target_hz": 1738.0,
+      "t_range_s": [
+        6.3,
+        8.7
+      ],
+      "peak_y": 784,
+      "centroid_y": 786.35,
+      "encoded_hz_from_pixels": 1743.03
+    }
+  ]
+}

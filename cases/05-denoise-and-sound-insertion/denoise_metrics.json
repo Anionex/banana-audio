@@ -1,0 +1,27 @@
+{
+  "noisy": {
+    "stoi": 0.9612,
+    "speech_mag_cos": 0.9882,
+    "pause_voice_db": -12.3
+  },
+  "dry-image-roundtrip": {
+    "stoi": 0.9993,
+    "speech_mag_cos": 0.9998,
+    "pause_voice_db": -71.65
+  },
+  "noisy-image-roundtrip": {
+    "stoi": 0.9614,
+    "speech_mag_cos": 0.9889,
+    "pause_voice_db": -12.64
+  },
+  "Nano-denoise": {
+    "stoi": 0.9188,
+    "speech_mag_cos": 0.9446,
+    "pause_voice_db": -43.97
+  },
+  "Nano-birds": {
+    "stoi": 0.9186,
+    "speech_mag_cos": 0.9435,
+    "pause_voice_db": -8.61
+  }
+}
