@@ -10,11 +10,11 @@
 </p>
 
 <p>
-  <a href="https://anionex.github.io/banana-audio/"><img src="https://img.shields.io/badge/在线工作台-立即体验-16a34a?style=for-the-badge" alt="在线工作台" /></a>
-  <img src="https://img.shields.io/badge/音频神经网络-零接入-111827?style=for-the-badge" alt="Zero Audio NNs" />
-  <img src="https://img.shields.io/badge/前端工作台-React_19_+_Vite-0f766e?style=for-the-badge" alt="React 19 + Vite" />
-  <img src="https://img.shields.io/badge/正弦波盲测误差-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=for-the-badge" alt="Sine Control Accuracy" />
-  <img src="https://img.shields.io/badge/License-MIT-2563eb?style=for-the-badge" alt="MIT License" />
+  <a href="https://anionex.github.io/banana-audio/"><img src="https://img.shields.io/badge/在线工作台-立即体验-16a34a?style=flat" alt="在线工作台" /></a>
+  <img src="https://img.shields.io/badge/音频神经网络-零接入-111827?style=flat" alt="Zero Audio NNs" />
+  <img src="https://img.shields.io/badge/前端工作台-React_19_+_Vite-0f766e?style=flat" alt="React 19 + Vite" />
+  <img src="https://img.shields.io/badge/正弦波盲测-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=flat" alt="Sine Control Accuracy" />
+  <img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat" alt="MIT License" />
 </p>
 
 <p>
@@ -187,6 +187,8 @@ python scripts/sine_control_test.py --out ./sine_test
 ## 开源协议
 
 本项目基于 [MIT License](LICENSE) 开源。案例中展示的商业曲目仅保留短片段分析频谱图像与测量数据，不分发完整商业录音。
+
+如果觉得这个项目有意思，欢迎点一个 Star ⭐
 
 ---
 

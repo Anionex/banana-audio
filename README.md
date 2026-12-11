@@ -10,11 +10,11 @@
 </p>
 
 <p>
-  <a href="https://anionex.github.io/banana-audio/"><img src="https://img.shields.io/badge/Live_Workbench-Try_Online-16a34a?style=for-the-badge" alt="Live Workbench" /></a>
-  <img src="https://img.shields.io/badge/Audio_Neural_Networks-Zero-111827?style=for-the-badge" alt="Zero Audio NNs" />
-  <img src="https://img.shields.io/badge/Workbench-React_19_+_Vite-0f766e?style=for-the-badge" alt="React 19 + Vite" />
-  <img src="https://img.shields.io/badge/Sine_Control_Error-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=for-the-badge" alt="Sine Control Accuracy" />
-  <img src="https://img.shields.io/badge/License-MIT-2563eb?style=for-the-badge" alt="MIT License" />
+  <a href="https://anionex.github.io/banana-audio/"><img src="https://img.shields.io/badge/Live_Workbench-Try_Online-16a34a?style=flat" alt="Live Workbench" /></a>
+  <img src="https://img.shields.io/badge/Audio_NNs-Zero-111827?style=flat" alt="Zero Audio NNs" />
+  <img src="https://img.shields.io/badge/Workbench-React_19_+_Vite-0f766e?style=flat" alt="React 19 + Vite" />
+  <img src="https://img.shields.io/badge/Sine_Error-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=flat" alt="Sine Control Accuracy" />
+  <img src="https://img.shields.io/badge/License-MIT-2563eb?style=flat" alt="MIT License" />
 </p>
 
 <p>
@@ -209,6 +209,8 @@ banana-audio/
 ## License
 
 Released under the [MIT License](LICENSE). Commercial song clips referenced in case studies are short analytical spectrogram visualizations only; full commercial recordings are not redistributed.
+
+If you find this project interesting, feel free to give it a star ⭐
 
 ---
 
