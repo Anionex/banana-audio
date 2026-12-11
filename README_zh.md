@@ -27,7 +27,7 @@
   <a href="#坦诚的实验边界与局限">实验边界</a>
 </p>
 
-<br />
+<p><sub>如果觉得这个项目有意思，欢迎点一个 Star ⭐</sub></p>
 
 <img src="assets/demo-stem-separation.gif" alt="纯生图模型两阶段频谱语义上色与独立分轨" width="960" />
 
@@ -187,8 +187,6 @@ python scripts/sine_control_test.py --out ./sine_test
 ## 开源协议
 
 本项目基于 [MIT License](LICENSE) 开源。案例中展示的商业曲目仅保留短片段分析频谱图像与测量数据，不分发完整商业录音。
-
-如果觉得这个项目有意思，欢迎点一个 Star ⭐
 
 ---
 

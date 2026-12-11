@@ -27,7 +27,7 @@
   <a href="#honest-boundaries--limitations">Boundaries</a>
 </p>
 
-<br />
+<p><sub>If you find this project interesting, feel free to give it a star ⭐</sub></p>
 
 <img src="assets/demo-stem-separation.gif" alt="Two-stage semantic coloring and independent stem isolation via pure image generation" width="960" />
 
@@ -209,8 +209,6 @@ banana-audio/
 ## License
 
 Released under the [MIT License](LICENSE). Commercial song clips referenced in case studies are short analytical spectrogram visualizations only; full commercial recordings are not redistributed.
-
-If you find this project interesting, feel free to give it a star ⭐
 
 ---
 
