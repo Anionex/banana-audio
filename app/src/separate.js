@@ -14,15 +14,16 @@ function statusError(status) {
   );
 }
 
-async function callGemini({ api, prompt, imageDataUrl, signal, textOnly = false, settings = loadGeneration() }) {
+async function callGemini({ api, prompt, imageDataUrl, imageDataUrls, signal, textOnly = false, settings = loadGeneration() }) {
   const root = apiBase(api.base, api.protocol);
   const endpoint =
     "/models/" +
     encodeURIComponent(api.model.replace(/^models\//, "")) +
     ":generateContent";
   const parts = [{ text: prompt }];
-  if (imageDataUrl) {
-    const [, meta, b64] = imageDataUrl.match(/^data:([^;]+);base64,(.+)$/) || [];
+  const imgs = imageDataUrls || (imageDataUrl ? [imageDataUrl] : []);
+  for (const url of imgs) {
+    const [, meta, b64] = url.match(/^data:([^;]+);base64,(.+)$/) || [];
     if (!b64) throw Error("参考图读取失败");
     parts.push({ inlineData: { mimeType: meta || "image/png", data: b64 } });
   }
@@ -30,7 +31,7 @@ async function callGemini({ api, prompt, imageDataUrl, signal, textOnly = false,
   const cfg = textOnly
     ? { generationConfig: { responseModalities: ["TEXT"] } }
     : banana
-      ? bananaConfig(settings, Boolean(imageDataUrl))
+      ? bananaConfig(settings, imgs.length > 0)
       : { generationConfig: { responseModalities: ["TEXT", "IMAGE"] } };
 
   let response;
@@ -170,19 +171,32 @@ export async function runStage1ColorMap({ api, track, signal, onProgress }) {
     banana ? wideWidth : 2048,
     banana ? wideHeight : 2048,
   );
-  return { sourcesImage: stage1.image, sourcesPng, legend };
+  const scale = track.opts.scale === "log" ? "logarithmic" : "linear";
+  return { sourcesImage: stage1.image, sourcesPng, inputPng, durStr, freqStr, scale, legend };
 }
 
-export async function extractSingleStem({ api, sourcesPng, item, signal }) {
+export async function extractSingleStem({ api, inputPng, sourcesPng, item, legend = [], durStr = "12.00", freqStr = 5502, scale = "linear", signal }) {
+  const others = legend
+    .filter((x) => x.label.toLowerCase() !== item.label.toLowerCase())
+    .map((x) => `${x.label} (${x.color} in Image 2)`)
+    .join(", ");
+  const exclusion = others
+    ? `This recording also contains ${others}; strictly exclude and erase all patterns belonging to those other sources, preserving only ${item.label} where patterns cross. `
+    : `Strictly exclude and erase all patterns belonging to any other sound sources. `;
   const stage2Prompt =
-    `Using the upper-right legend, isolate only the ${item.color} part labeled "${item.label}". ` +
-    `Restore its spectrogram in grayscale on a black background at its original positions. ` +
-    `Preserve intensity variations, onsets and decays. Black out all other parts. ` +
-    `Remove the legend, add no text, and keep the time and frequency coordinates unchanged.`;
+    `Image 1 is the original clean ${durStr}-second grayscale music spectrogram (0 Hz at bottom to ${freqStr} Hz at top, ${scale}). ` +
+    `Image 2 is a color-annotated reference of the exact same spectrogram with an upper-right legend. ` +
+    `Using Image 2's ${item.color} "${item.label}" annotation as a location guide—not a rigid mask—` +
+    `extract the complete ${item.label} spectrogram directly from Image 1's original pixels on a black background. ` +
+    `Autonomously recover all derived ${item.label} spectral features even where Image 2 left them uncolored or faint: ` +
+    `weak upper harmonics, transients/attacks, resonance, breath/texture, and natural decay tails. ` +
+    exclusion +
+    `Output only the extracted grayscale ${item.label} spectrogram with exact original coordinates and brightness. ` +
+    `No legend, no text.`;
   const res = await callGemini({
     api,
     prompt: stage2Prompt,
-    imageDataUrl: sourcesPng,
+    imageDataUrls: inputPng ? [inputPng, sourcesPng] : [sourcesPng],
     signal,
   });
   if (!res.image) throw Error(`未返回「${item.label}」分轨频谱`);

@@ -267,15 +267,15 @@ function App() {
       return { ...prev, tracks: list };
     });
   }
-  async function extractStemTrack(trackId, sourcesPng, item) {
+  async function extractStemTrack(trackId, spec) {
     if (generation.current.has(trackId)) return;
     const controller = new AbortController();
     generation.current.set(trackId, controller);
-    markJob(trackId, true, t("正在提取 {label}…", { label: item.label }), "extract");
+    markJob(trackId, true, t("正在提取 {label}…", { label: spec.item.label }), "extract");
     let failure = "";
     const timer = setTimeout(() => controller.abort("timeout"), 240000);
     try {
-      const image = await extractSingleStem({ api, sourcesPng, item, signal: controller.signal });
+      const image = await extractSingleStem({ api, ...spec, signal: controller.signal });
       if (controller.signal.aborted) return;
       update(trackId, { image });
     } catch (err) {
@@ -320,7 +320,7 @@ function App() {
     }
     if (!stage1Result || controller.signal.aborted) return;
 
-    const { sourcesImage, sourcesPng, legend } = stage1Result;
+    const { sourcesImage, sourcesPng, inputPng, durStr, freqStr, scale, legend } = stage1Result;
     const phasePcm = track.recording?.pcm || track.phasePcm;
     const mapTrack = {
       ...newTrack(
@@ -332,16 +332,19 @@ function App() {
       muted: true,
       isSourceMap: true,
     };
-    const stemTracks = legend.map((item) => ({
-      ...newTrack(
-        { img: "", dur: track.opts.dur, freq: track.opts.freq, profile: track.opts },
-        `${parentName} · ${item.label}`,
-      ),
-      opts: { ...track.opts },
-      band: [...track.band],
-      extractSpec: { sourcesPng, item },
-      ...(phasePcm ? { phasePcm } : {}),
-    }));
+    const stemTracks = legend.map((item) => {
+      const extractSpec = { inputPng, sourcesPng, item, legend, durStr, freqStr, scale };
+      return {
+        ...newTrack(
+          { img: "", dur: track.opts.dur, freq: track.opts.freq, profile: track.opts },
+          `${parentName} · ${item.label}`,
+        ),
+        opts: { ...track.opts },
+        band: [...track.band],
+        extractSpec,
+        ...(phasePcm ? { phasePcm } : {}),
+      };
+    });
 
     transport.stop();
     insertAfter(track.id, [mapTrack, ...stemTracks]);
@@ -354,7 +357,7 @@ function App() {
 
     // Fire ALL Stage 2 stem extractions concurrently; each stem updates its own track as soon as it arrives!
     await Promise.allSettled(
-      stemTracks.map((st, idx) => extractStemTrack(st.id, sourcesPng, legend[idx])),
+      stemTracks.map((st) => extractStemTrack(st.id, st.extractSpec)),
     );
   }
   async function submit(track) {
@@ -680,7 +683,7 @@ function App() {
                 onGenerate={() => submit(track)}
                 onRetry={
                   jobKind[track.id] === "extract" && track.extractSpec
-                    ? () => extractStemTrack(track.id, track.extractSpec.sourcesPng, track.extractSpec.item)
+                    ? () => extractStemTrack(track.id, track.extractSpec)
                     : jobKind[track.id] === "separate"
                       ? () => separate(track)
                       : () => submit(track)

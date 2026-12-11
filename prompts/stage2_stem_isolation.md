@@ -1,12 +1,14 @@
-# Stage 2 · Independent Stem Isolation Prompt
+# Stage 2 · Dual-Image Reference-Guided Stem Isolation Prompt
 
-Run concurrently for each target stem (passing either the Stage 1 color-annotated spectrogram alone, or **dual-image guided** with both the original lossless grayscale spectrogram and the Stage 1 color map):
+Run concurrently for each target stem, passing **two images** (`Image 1 = original lossless grayscale spectrogram`, `Image 2 = Stage 1 semantic color map`) so the color map acts as a **location guide rather than a rigid mask**, allowing autonomous recovery of uncolored weak harmonics, attacks, and decay tails directly from `Image 1`:
 
 ```text
-Using the upper-right legend ({color} = "{target_stem}"), isolate ONLY {target_stem} in pure grayscale on a pure black background.
-Reference the original lossless grayscale spectrogram to recover weak harmonics, crisp transient attacks, and natural decay tails belonging to {target_stem}.
-Strictly exclude and completely erase {other_stems} — leave pure black wherever only other stems are present.
-Remove the legend, add no text or borders, and preserve exact time-frequency pixel coordinates.
+Image 1 is the original clean {duration}-second grayscale music spectrogram (0 Hz at bottom to {freq_max} Hz at top, linear).
+Image 2 is a color-annotated reference of the exact same spectrogram with an upper-right legend.
+Using Image 2's {color} "{target_stem}" annotation as a location guide—not a rigid mask—extract the complete {target_stem} spectrogram directly from Image 1's original pixels on a black background.
+Autonomously recover all derived {target_stem} spectral features even where Image 2 left them uncolored or faint: weak upper harmonics, transients/attacks, resonance, breath/texture, and natural decay tails.
+This recording also contains {other_stems_with_colors}; strictly exclude and erase all patterns belonging to those other sources, preserving only {target_stem} where patterns cross.
+Output only the extracted grayscale {target_stem} spectrogram with exact original coordinates and brightness. No legend, no text.
 ```
 
 ## Optional Reference-Guided Bleed Removal (At Most 1 Extra Pass)
