@@ -1,6 +1,6 @@
-import { apiBase, canvasFor, imgLoad } from "./lib";
-import { bananaConfig, isBanana, loadGeneration } from "./generation";
-import { wideHeight, wideWidth } from "./wideSpectrum";
+import { apiBase, canvasFor, imgLoad } from "./lib.js";
+import { bananaConfig, isBanana, loadGeneration } from "./generation.js";
+import { wideHeight, wideWidth } from "./wideSpectrum.js";
 
 function statusError(status) {
   return (
@@ -202,4 +202,105 @@ export async function extractSingleStem({ api, inputPng, sourcesPng, item, legen
   if (!res.image) throw Error(`未返回「${item.label}」分轨频谱`);
   await imgLoad(res.image);
   return res.image;
+}
+
+/**
+ * Pure pixel-domain Generalized Wiener Mask DSP (p = 2, energy-capped so silent regions stay silent).
+ * mixLuma and stemLumas are Uint8Arrays of equal length (w * h), values 0..255.
+ * Returns an array of cleaned Uint8Array luma planes (0..255).
+ */
+export function wienerCleanLumas(mixLuma, stemLumas, db = 67, p = 2) {
+  const nStems = stemLumas.length;
+  const len = mixLuma.length;
+  const out = stemLumas.map(() => new Uint8Array(len));
+  if (nStems < 2) {
+    if (nStems === 1) out[0].set(stemLumas[0]);
+    return out;
+  }
+  const dbOver20 = db / 20;
+  const invDb20 = 20 / db;
+  const g = new Float64Array(nStems);
+  const gp = new Float64Array(nStems);
+  for (let idx = 0; idx < len; idx++) {
+    const vm = mixLuma[idx] / 255;
+    if (vm <= 2 / 255) continue;
+    let sumG = 0;
+    let sumGp = 0;
+    for (let s = 0; s < nStems; s++) {
+      const vi = stemLumas[s][idx] / 255;
+      if (vi <= 2 / 255) {
+        g[s] = 0;
+        gp[s] = 0;
+        continue;
+      }
+      const gi = Math.min(1.5, Math.pow(10, (vi - vm) * dbOver20));
+      const gpi = p === 2 ? gi * gi : Math.pow(gi, p);
+      g[s] = gi;
+      gp[s] = gpi;
+      sumG += gi;
+      sumGp += gpi;
+    }
+    if (sumGp <= 1e-12 || sumG <= 1e-6) continue;
+    const cap = sumG < 1 ? sumG : 1;
+    for (let s = 0; s < nStems; s++) {
+      if (gp[s] <= 0) continue;
+      const ratio = (gp[s] / sumGp) * cap;
+      const vClean = vm + invDb20 * Math.log10(Math.max(ratio, 1e-12));
+      if (vClean > 1 / 255) {
+        out[s][idx] = Math.min(255, Math.max(0, Math.round(vClean * 255)));
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Apply browser-side Generalized Wiener Mask (p = 2) across all extracted stem spectrograms
+ * relative to the original mix spectrogram, returning DSP-cleaned grayscale PNG data URLs.
+ */
+export async function applyWienerDspToStems({ mixSrc, stemSrcs, db = 67, p = 2 }) {
+  if (!mixSrc || !stemSrcs || stemSrcs.length < 2) return stemSrcs;
+  const mixImg = await imgLoad(mixSrc);
+  const w = Math.min(2048, mixImg.naturalWidth || 1440);
+  const h = Math.min(1024, mixImg.naturalHeight || 512);
+
+  const readGray = async (src) => {
+    const im = await imgLoad(src);
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const cx = c.getContext("2d", { willReadFrequently: true });
+    cx.fillStyle = "#000";
+    cx.fillRect(0, 0, w, h);
+    cx.drawImage(im, 0, 0, w, h);
+    const rgba = cx.getImageData(0, 0, w, h).data;
+    const gray = new Uint8Array(w * h);
+    for (let i = 0, j = 0; i < gray.length; i++, j += 4) {
+      gray[i] = Math.round(0.2126 * rgba[j] + 0.7152 * rgba[j + 1] + 0.0722 * rgba[j + 2]);
+    }
+    return gray;
+  };
+
+  const [mixLuma, ...stemLumas] = await Promise.all([
+    readGray(mixSrc),
+    ...stemSrcs.map(readGray),
+  ]);
+  const cleaned = wienerCleanLumas(mixLuma, stemLumas, db, p);
+  return cleaned.map((plane) => {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const cx = c.getContext("2d");
+    const imgData = cx.createImageData(w, h);
+    const d = imgData.data;
+    for (let i = 0, j = 0; i < plane.length; i++, j += 4) {
+      const v = plane[i];
+      d[j] = v;
+      d[j + 1] = v;
+      d[j + 2] = v;
+      d[j + 3] = 255;
+    }
+    cx.putImageData(imgData, 0, 0);
+    return c.toDataURL("image/png");
+  });
 }

@@ -72,3 +72,18 @@ assert.deepEqual(bananaConfig(custom, true), {generationConfig:{
 }});
 assert.equal(bananaConfig(custom, false).generationConfig.mediaResolution, undefined);
 console.log('Verified Banana defaults, explicit JPEG, thinking and reference-only resolution.');
+
+
+const { wienerCleanLumas } = await import('../src/separate.js');
+// Pixel 0: solo stem 0; Pixel 1: stem 0 strong + stem 1 weak bleed; Pixel 2: duplicate overlap; Pixel 3: both silent
+const mixP = new Uint8Array([200, 200, 200, 200]);
+const s0 = new Uint8Array([200, 195, 200, 0]);
+const s1 = new Uint8Array([0, 120, 200, 0]);
+const [c0, c1] = wienerCleanLumas(mixP, [s0, s1], 67, 2);
+assert.equal(c0[0], 200);
+assert.equal(c1[0], 0);
+assert(c0[1] >= 190 && c1[1] < 60, `Expected bleed suppression, got ${c0[1]} vs ${c1[1]}`);
+assert(c0[2] < 200 && c0[2] === c1[2], `Expected equal split on duplicate overlap, got ${c0[2]} vs ${c1[2]}`);
+assert.equal(c0[3], 0);
+assert.equal(c1[3], 0);
+console.log('Verified browser-side Wiener (p=2) cross-stem pixel DSP.');

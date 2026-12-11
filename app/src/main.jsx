@@ -18,7 +18,7 @@ import {
   SoundHigh,
 } from "iconoir-react";
 import { clock, generate, imgLoad } from "./lib";
-import { extractSingleStem, runStage1ColorMap } from "./separate";
+import { applyWienerDspToStems, extractSingleStem, runStage1ColorMap } from "./separate";
 import { calibratedPng, readSpectrumProfile } from "./spectrumProfile";
 import { grayscaleSpectrumPng } from "./spectrumRaster";
 import { initialProject, newTrack, loadProject, saveProject } from "./session";
@@ -268,15 +268,16 @@ function App() {
     });
   }
   async function extractStemTrack(trackId, spec) {
-    if (generation.current.has(trackId)) return;
+    if (generation.current.has(trackId)) return "";
     const controller = new AbortController();
     generation.current.set(trackId, controller);
     markJob(trackId, true, t("正在提取 {label}…", { label: spec.item.label }), "extract");
     let failure = "";
+    let image = "";
     const timer = setTimeout(() => controller.abort("timeout"), 240000);
     try {
-      const image = await extractSingleStem({ api, ...spec, signal: controller.signal });
-      if (controller.signal.aborted) return;
+      image = await extractSingleStem({ api, ...spec, signal: controller.signal });
+      if (controller.signal.aborted) return "";
       update(trackId, { image });
     } catch (err) {
       if (!controller.signal.aborted || controller.signal.reason === "timeout")
@@ -286,6 +287,7 @@ function App() {
       generation.current.delete(trackId);
       markJob(trackId, failure, "");
     }
+    return image;
   }
   async function separate(track) {
     if (!track.image || generation.current.has(track.id) || resizing.current.has(track.id)) return;
@@ -356,9 +358,33 @@ function App() {
     }
 
     // Fire ALL Stage 2 stem extractions concurrently; each stem updates its own track as soon as it arrives!
-    await Promise.allSettled(
+    const rawImages = await Promise.all(
       stemTracks.map((st) => extractStemTrack(st.id, st.extractSpec)),
     );
+
+    // Once >= 2 stems have arrived, automatically run browser-side Wiener (p=2) cross-stem DSP
+    // so the final spectrogram images on every stem track are already DSP-cleaned (raw saved in previous for A/B wipe).
+    const okIndices = rawImages.map((img, i) => (img ? i : -1)).filter((i) => i >= 0);
+    if (okIndices.length >= 2) {
+      try {
+        const dspImages = await applyWienerDspToStems({
+          mixSrc: inputPng,
+          stemSrcs: okIndices.map((i) => rawImages[i]),
+          db: track.opts.db || 67,
+          p: 2,
+        });
+        okIndices.forEach((stemIdx, k) => {
+          update(stemTracks[stemIdx].id, {
+            previous: rawImages[stemIdx],
+            image: dspImages[k],
+            audition: "after",
+            split: 0,
+          });
+        });
+      } catch {
+        // Keep raw extracted stems if browser canvas DSP fails for any reason.
+      }
+    }
   }
   async function submit(track) {
     if (!track.prompt.trim() || generation.current.has(track.id) || resizing.current.has(track.id)) return;
