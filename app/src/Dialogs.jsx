@@ -14,7 +14,7 @@ import {
 import { apiBase } from "./lib";
 import { Select } from "radix-ui";
 import { hasImageTiming, spectrumDuration, filenameDuration } from "./trackDuration";
-import { localPreview, storeApi } from "./preferences";
+import { storeApi } from "./preferences";
 import { defaultPrefix, savePrefix } from "./promptPrefix";
 import { IconButton, TrackAction } from "./TrackLane";
 
@@ -170,18 +170,14 @@ export function Settings({
               />
             </div>
           </label>
-          {localPreview ? (
-            <label className="remember-key">
-              <input
-                type="checkbox"
-                checked={Boolean(draft.remember)}
-                onChange={(e) =>
-                  setDraft({ ...draft, remember: e.target.checked })
-                }
-              />{t("在本机记住密钥")}</label>
-          ) : (
-            <p>{t("密钥仅在当前页面使用，刷新后清除。")}</p>
-          )}
+          <label className="remember-key">
+            <input
+              type="checkbox"
+              checked={Boolean(draft.remember)}
+              onChange={(e) =>
+                setDraft({ ...draft, remember: e.target.checked })
+              }
+            />{t("在本机记住密钥")}</label>
           {error && <p role="alert">{errorText(error)}</p>}
           <footer>
             {api.key && (

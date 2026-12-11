@@ -1,25 +1,25 @@
 import { apiBase, apiDefaults } from "./lib";
 
-const apiStorage = "spectral-press.local-api";
+const apiStorage = "banana-audio.local-api";
+const legacyApiStorage = "spectral-press.local-api";
 const themeStorage = "spectral-press.theme";
-export const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(
-  location.hostname,
-);
+export const localPreview = true;
 
 export function loadApi() {
   const initial = {
     protocol: "gemini",
     ...apiDefaults.gemini,
     key: "",
-    remember: localPreview,
+    remember: true,
   };
-  if (!localPreview) return initial;
   try {
-    const saved = JSON.parse(localStorage.getItem(apiStorage));
+    const raw =
+      localStorage.getItem(apiStorage) ?? localStorage.getItem(legacyApiStorage);
+    const saved = JSON.parse(raw);
     if (saved?.remember === false) return { ...initial, remember: false };
     if (
       !saved ||
-      saved.protocol !== initial.protocol ||
+      (saved.protocol !== "gemini" && saved.protocol !== "openai") ||
       typeof saved.model !== "string" ||
       !saved.model.trim() ||
       typeof saved.key !== "string" ||
@@ -27,9 +27,6 @@ export function loadApi() {
     )
       return initial;
     const base = apiBase(saved.base, saved.protocol);
-    // Never carry the old provider's credential over to Google's endpoint.
-    if (saved.protocol === "gemini" && base === "https://aihubmix.com/gemini/v1beta" &&
-        saved.model === initial.model && !saved.explicitEndpoint) return initial;
     return {
       protocol: saved.protocol,
       base,
@@ -43,7 +40,6 @@ export function loadApi() {
 }
 
 export function storeApi(api, wasRemembered) {
-  if (!localPreview) return;
   try {
     if (api.remember && api.key) {
       const { protocol, base, model, key } = api;
@@ -53,8 +49,10 @@ export function storeApi(api, wasRemembered) {
       );
     } else if (api.remember) {
       localStorage.removeItem(apiStorage);
+      localStorage.removeItem(legacyApiStorage);
     } else {
       localStorage.setItem(apiStorage, JSON.stringify({ remember: false }));
+      localStorage.removeItem(legacyApiStorage);
     }
   } catch {
     // A browser that disables persistent storage can still use an in-memory key.
