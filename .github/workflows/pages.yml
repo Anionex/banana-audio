@@ -1,4 +1,4 @@
-name: Deploy Spectral Press to GitHub Pages
+name: Deploy Banana Audio to GitHub Pages
 
 on:
   push:

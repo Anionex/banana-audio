@@ -52,7 +52,7 @@ export function LocaleProvider({ children }) {
 
   useLayoutEffect(() => {
     document.documentElement.lang = language;
-    document.title = "Spectral Press · " + value.t("频谱工作台");
+    document.title = "Banana Audio · " + value.t("频谱工作台");
     document.querySelector('meta[name="description"]').content = value.t(
       "用自己的 API Key 创作图像，把频谱还原为声音。",
     );

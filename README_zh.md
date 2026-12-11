@@ -1,6 +1,6 @@
 <div align="center">
 
-# Spectral Press
+# Banana Audio
 
 ### 把声音变成图像：仅用通用生图模型完成乐器分轨、直标音高和弦与亚像素测频
 
@@ -10,7 +10,7 @@
 </p>
 
 <p>
-  <a href="https://anionex.github.io/spectral-press/"><img src="https://img.shields.io/badge/在线工作台-立即体验-16a34a?style=for-the-badge" alt="在线工作台" /></a>
+  <a href="https://anionex.github.io/banana-audio/"><img src="https://img.shields.io/badge/在线工作台-立即体验-16a34a?style=for-the-badge" alt="在线工作台" /></a>
   <img src="https://img.shields.io/badge/音频神经网络-零接入-111827?style=for-the-badge" alt="Zero Audio NNs" />
   <img src="https://img.shields.io/badge/前端工作台-React_19_+_Vite-0f766e?style=for-the-badge" alt="React 19 + Vite" />
   <img src="https://img.shields.io/badge/正弦波盲测误差-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=for-the-badge" alt="Sine Control Accuracy" />
@@ -21,7 +21,7 @@
   <a href="#研究初心">研究初心</a> •
   <a href="#方案">方案</a> •
   <a href="#3-防作弊盲测137--423--1738-hz-非标准纯正弦波">正弦波盲测</a> •
-  <a href="#spectral-press-浏览器频谱工作台">前端工作台</a> •
+  <a href="#浏览器频谱工作台">前端工作台</a> •
   <a href="#核心实验规律">实验规律</a> •
   <a href="#快速复现">快速复现</a> •
   <a href="#坦诚的实验边界与局限">实验边界</a>
@@ -122,19 +122,19 @@
 
 ---
 
-## Spectral Press 浏览器频谱工作台
+## 浏览器频谱工作台
 
-仓库同时包含本地优先的浏览器频谱工作台 **Spectral Press**（[`app/`](app/) · **[在线体验 →](https://anionex.github.io/spectral-press/)**，React 19 + Vite + Web Worker），用于交互式频谱编辑、局域重绘与一键两阶段分轨。
+仓库同时包含本地优先的浏览器频谱工作台 **Banana Audio**（[`app/`](app/) · **[在线体验 →](https://anionex.github.io/banana-audio/)**，React 19 + Vite + Web Worker），用于交互式频谱编辑、局域重绘与一键两阶段分轨。
 
 <div align="center">
-  <img src="assets/hero-workbench.png" alt="Spectral Press 多轨频谱工作台界面" width="960" />
+  <img src="assets/hero-workbench.png" alt="Banana Audio 多轨频谱工作台界面" width="960" />
 </div>
 
 工作台完整功能与使用方式请查看子文档 [`app/README.md`](app/README.md)，本地启动：
 
 ```bash
-git clone https://github.com/Anionex/spectral-press.git
-cd spectral-press/app
+git clone https://github.com/Anionex/banana-audio.git
+cd banana-audio/app
 npm ci && npm run dev
 ```
 

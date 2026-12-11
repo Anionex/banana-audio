@@ -1,6 +1,6 @@
 <div align="center">
 
-# Spectral Press
+# Banana Audio
 
 ### Treating Audio as Images: Stem Separation, Direct Pitch & Chord Readout, and Sub-Pixel Frequency Measurement via Pure Image Generators
 
@@ -10,7 +10,7 @@
 </p>
 
 <p>
-  <a href="https://anionex.github.io/spectral-press/"><img src="https://img.shields.io/badge/Live_Workbench-Try_Online-16a34a?style=for-the-badge" alt="Live Workbench" /></a>
+  <a href="https://anionex.github.io/banana-audio/"><img src="https://img.shields.io/badge/Live_Workbench-Try_Online-16a34a?style=for-the-badge" alt="Live Workbench" /></a>
   <img src="https://img.shields.io/badge/Audio_Neural_Networks-Zero-111827?style=for-the-badge" alt="Zero Audio NNs" />
   <img src="https://img.shields.io/badge/Workbench-React_19_+_Vite-0f766e?style=for-the-badge" alt="React 19 + Vite" />
   <img src="https://img.shields.io/badge/Sine_Control_Error-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=for-the-badge" alt="Sine Control Accuracy" />
@@ -21,7 +21,7 @@
   <a href="#why-this-exists">Motivation</a> •
   <a href="#approach">Approach</a> •
   <a href="#3-anti-memorization-blind-control-137--423--1738-hz-pure-sine-waves">137/423/1738 Hz Control</a> •
-  <a href="#the-spectral-press-workbench">Web Workbench</a> •
+  <a href="#web-workbench">Web Workbench</a> •
   <a href="#empirical-findings">Key Findings</a> •
   <a href="#reproduce">Reproduce</a> •
   <a href="#honest-boundaries--limitations">Boundaries</a>
@@ -122,19 +122,19 @@ The same visual editing loop also handles speech restoration and generative soun
 
 ---
 
-## The Spectral Press Workbench
+## Web Workbench
 
-This repository also includes **Spectral Press** ([`app/`](app/) · **[Try Online →](https://anionex.github.io/spectral-press/)**), a local-first browser spectrogram workstation built with React 19, Vite, Web Workers, and FFT.js for interactive spectrogram editing, region masking, and two-stage stem separation.
+This repository also includes the **Banana Audio** browser spectrogram workstation ([`app/`](app/) · **[Try Online →](https://anionex.github.io/banana-audio/)**), a local-first web app built with React 19, Vite, Web Workers, and FFT.js for interactive spectrogram editing, region masking, and two-stage stem separation.
 
 <div align="center">
-  <img src="assets/hero-workbench.png" alt="Spectral Press multitrack spectrogram web workstation" width="960" />
+  <img src="assets/hero-workbench.png" alt="Banana Audio multitrack spectrogram web workstation" width="960" />
 </div>
 
 See [`app/README.md`](app/README.md) for workbench architecture and usage details, or run locally:
 
 ```bash
-git clone https://github.com/Anionex/spectral-press.git
-cd spectral-press/app
+git clone https://github.com/Anionex/banana-audio.git
+cd banana-audio/app
 npm ci && npm run dev
 ```
 
@@ -186,8 +186,8 @@ python scripts/sine_control_test.py --out ./sine_test
 ### Repository Layout
 
 ```text
-spectral-press/
-├── app/                 # Spectral Press browser spectrogram workstation (see app/README.md)
+banana-audio/
+├── app/                 # Banana Audio browser spectrogram workstation (see app/README.md)
 ├── assets/              # README showcase GIFs & workbench screenshot
 ├── cases/               # Curated experiment outputs, spectrograms, ground-truth JSON & control WAV
 ├── prompts/             # Ready-to-use Stage 1, Stage 2 & direct pitch/chord prompt templates

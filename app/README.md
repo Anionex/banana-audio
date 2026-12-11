@@ -1,4 +1,4 @@
-# Spectral Press
+# Banana Audio Workbench
 
 A browser-based multitrack spectrogram workstation with image editing through Gemini generateContent or the OpenAI-compatible Images API. Built with React, Vite, Tailwind CSS, Iconoir, Radix Slider and FFT.js.
 

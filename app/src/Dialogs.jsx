@@ -241,9 +241,9 @@ export function Settings({
         <>
           <dl>
             <dt>{t("作品")}</dt>
-            <dd>Spectral Press</dd>
+            <dd>Banana Audio</dd>
             <dt>{t("作者")}</dt>
-            <dd>Anionex · Spectral Press</dd>
+            <dd>Anionex · Banana Audio</dd>
             <dt>{t("版本")}</dt>
             <dd>{version}</dd>
           </dl>

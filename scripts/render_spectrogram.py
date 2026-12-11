@@ -1,5 +1,5 @@
 """Render any audio WAV file to a linear 0-5502 Hz grayscale spectrogram PNG
-matching the Spectral Press experimental standard (22.05 kHz, Hann 2048, hop 204,
+matching the Banana Audio experimental standard (22.05 kHz, Hann 2048, hop 204,
 512 linear bins, -88..-21 dB, 3456 x 1152 native 3:1 canvas).
 """
 
