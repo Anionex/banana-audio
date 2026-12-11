@@ -10,6 +10,7 @@
 </p>
 
 <p>
+  <a href="https://anionex.github.io/spectral-press/"><img src="https://img.shields.io/badge/在线工作台-立即体验-16a34a?style=for-the-badge" alt="在线工作台" /></a>
   <img src="https://img.shields.io/badge/音频神经网络-零接入-111827?style=for-the-badge" alt="Zero Audio NNs" />
   <img src="https://img.shields.io/badge/前端工作台-React_19_+_Vite-0f766e?style=for-the-badge" alt="React 19 + Vite" />
   <img src="https://img.shields.io/badge/正弦波盲测误差-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=for-the-badge" alt="Sine Control Accuracy" />
@@ -123,7 +124,7 @@
 
 ## Spectral Press 浏览器频谱工作台
 
-仓库同时包含本地优先的浏览器频谱工作台 **Spectral Press**（[`app/`](app/)，React 19 + Vite + Web Worker），用于交互式频谱编辑、局域重绘与一键两阶段分轨。
+仓库同时包含本地优先的浏览器频谱工作台 **Spectral Press**（[`app/`](app/) · **[在线体验 →](https://anionex.github.io/spectral-press/)**，React 19 + Vite + Web Worker），用于交互式频谱编辑、局域重绘与一键两阶段分轨。
 
 <div align="center">
   <img src="assets/hero-workbench.png" alt="Spectral Press 多轨频谱工作台界面" width="960" />

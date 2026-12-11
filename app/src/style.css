@@ -124,8 +124,9 @@ textarea {
   box-shadow: none;
 }
 .gear-cell {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   justify-self: start;
   padding: 0;
 }
@@ -133,10 +134,27 @@ textarea {
   width: 44px;
   height: 44px;
   border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.13s,
+    border-color 0.13s,
+    color 0.13s,
+    transform 0.12s var(--ease);
+}
+.gear:active {
+  transform: scale(0.97);
 }
 .gear svg {
   width: 25px;
   height: 25px;
+}
+.gh-link svg {
+  width: 24px;
+  height: 24px;
 }
 .tools {
   flex: 1;

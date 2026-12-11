@@ -10,6 +10,7 @@
 </p>
 
 <p>
+  <a href="https://anionex.github.io/spectral-press/"><img src="https://img.shields.io/badge/Live_Workbench-Try_Online-16a34a?style=for-the-badge" alt="Live Workbench" /></a>
   <img src="https://img.shields.io/badge/Audio_Neural_Networks-Zero-111827?style=for-the-badge" alt="Zero Audio NNs" />
   <img src="https://img.shields.io/badge/Workbench-React_19_+_Vite-0f766e?style=for-the-badge" alt="React 19 + Vite" />
   <img src="https://img.shields.io/badge/Sine_Control_Error-%C2%B12--3_Hz_(%3C0.7px)-ca8a04?style=for-the-badge" alt="Sine Control Accuracy" />
@@ -123,7 +124,7 @@ The same visual editing loop also handles speech restoration and generative soun
 
 ## The Spectral Press Workbench
 
-This repository also includes **Spectral Press** ([`app/`](app/)), a local-first browser spectrogram workstation built with React 19, Vite, Web Workers, and FFT.js for interactive spectrogram editing, region masking, and two-stage stem separation.
+This repository also includes **Spectral Press** ([`app/`](app/) · **[Try Online →](https://anionex.github.io/spectral-press/)**), a local-first browser spectrogram workstation built with React 19, Vite, Web Workers, and FFT.js for interactive spectrogram editing, region masking, and two-stage stem separation.
 
 <div align="center">
   <img src="assets/hero-workbench.png" alt="Spectral Press multitrack spectrogram web workstation" width="960" />
