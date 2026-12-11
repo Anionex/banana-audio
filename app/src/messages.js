@@ -134,6 +134,7 @@ export const messages = {
   "空白轨道": ["Empty track", "空のトラック"],
   "晨间鸟鸣": ["Morning birds", "朝の鳥の声"],
   "低音脉冲": ["Bass pulse", "低音パルス"],
+  "白噪音男声": ["Noisy male speech", "ホワイトノイズ男性音声"],
   "玻璃钟声": ["Glass bells", "ガラスの鐘"],
   "请先导入或生成一张频谱图，并开启轨道声音": ["Import or generate a spectrogram and unmute its track.", "スペクトログラムを読み込むか生成して、トラックのミュートを解除してください。"],
   "生成超时": ["Generation timed out", "生成がタイムアウトしました"],

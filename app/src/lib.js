@@ -3,9 +3,8 @@ import { wideWidth, wideHeight } from "./wideSpectrum.js";
 import { prepareMask } from "./mask.js";
 export const presets=[
  {id:'aviary',name:'晨间鸟鸣',en:'Morning aviary',dur:8,freq:8000},
- {id:'glass',name:'玻璃钟声',en:'Glass bells',dur:6,freq:8000},
- {id:'pulse',name:'低音脉冲',en:'Bass pulse',dur:8,freq:2000},
- {id:'osiris-do-re-mi',name:'Osiris Piano',en:'Osiris Piano',dur:4.5,freq:11025,audio:'samples/osiris-do-re-mi.wav'}
+ {id:'noisy-speech',name:'白噪音男声',en:'Noisy male speech',dur:10,freq:11025,audio:'samples/noisy-speech.wav'},
+ {id:'glass',name:'玻璃钟声',en:'Glass bells',dur:6,freq:8000}
 ].map(x=>({...x,img:'samples/'+x.id+'.png',sample:true,spec:true}));
 export const defaults={dur:8,freq:8000,db:72,iter:16,scale:'linear',invert:false};
 export function wav(samples){

@@ -21,27 +21,16 @@ export function newTrack(preset, name = "空白轨道") {
     band: [0, freq],
   };
 }
-const defaultPiano = presets.find(preset => preset.id === "osiris-do-re-mi");
-
-function withDefaultPiano(project) {
-  if (!Array.isArray(project?.tracks) || project.defaultPianoAdded) return project;
-  return {
-    ...project,
-    defaultPianoAdded: true,
-    tracks: [...project.tracks, newTrack(defaultPiano)],
-  };
-}
-
 export function initialProject() {
-  return withDefaultPiano({
+  return {
     name: "未命名工程",
     defaultName: true,
-    tracks: [newTrack(presets[0]), newTrack(presets[2])],
-  });
+    tracks: [newTrack(presets[0]), newTrack(presets[1])],
+  };
 }
 const openDatabase = () =>
   new Promise((resolve, reject) => {
-    const req = indexedDB.open("spectral-press-studio", 1);
+    const req = indexedDB.open("banana-audio-studio", 1);
     req.onupgradeneeded = () => req.result.createObjectStore("session");
     req.onerror = () => reject(req.error);
     req.onsuccess = () => resolve(req.result);
@@ -50,7 +39,7 @@ export async function loadProject() {
   const db = await openDatabase();
   const project = await new Promise((resolve, reject) => {
     const req = db.transaction("session").objectStore("session").get("current");
-    req.onsuccess = () => resolve(withDefaultPiano(req.result));
+    req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
     req.transaction.oncomplete = () => db.close();
   });
